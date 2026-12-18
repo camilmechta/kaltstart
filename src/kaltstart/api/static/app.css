@@ -624,8 +624,12 @@ details.legend[open] .legend-items { animation: reveal 220ms ease-out both; }
   margin: -1px; padding: 0; border: 0;
   clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
 
-/* --- "Find it with AI" under the address field (D114) */
-.ai-find { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3);
-  margin-top: calc(-1 * var(--space-2)); }
-.ai-find p { flex: 1 1 260px; margin: 0; }
-.ai-find .btn { min-height: 44px; display: inline-flex; align-items: center; }
+/* --- "Find their own address" guide under the address field (D114) */
+.find-address { border: 1px solid var(--border); border-radius: var(--radius-lg);
+  background: var(--surface-2); padding: var(--space-3) var(--space-4); }
+.find-title { display: flex; flex-wrap: wrap; gap: 2px var(--space-2); align-items: baseline; margin: 0; }
+.find-steps { margin: var(--space-3) 0 0; padding-left: var(--space-5); display: grid; gap: var(--space-3); }
+.find-steps li { padding-left: var(--space-1); }
+.find-steps li > span { display: block; margin-top: var(--space-1); }
+.find-steps .btn { min-height: 44px; display: inline-flex; align-items: center; }
+.find-address [data-ai-status] { margin: var(--space-2) 0 0; }

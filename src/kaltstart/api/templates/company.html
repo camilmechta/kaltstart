@@ -67,9 +67,16 @@
         <p class="option-detail">Optional, for the person you chose above. Kaltstart never guesses an address: if you found theirs yourself, your mail goes there and greets them by name. It is kept with this mail only.</p>
         <input type="text" inputmode="email" autocomplete="off" name="their_address" value="{{ form.get('their_address', '') }}" maxlength="254" placeholder="name@company.com" aria-label="Their address, if you know it">
       </label>
-      <div class="ai-find">
-        <button class="btn btn-secondary btn-small" type="button" data-ai-prompt data-company="{{ company.name }}" data-site="{{ company.website|web_link or '' }}">Find it with AI</button>
-        <p class="small muted" data-ai-status>Copies a text to paste into your AI assistant. Check the page it links to before using the address.</p>
+      <div class="find-address">
+        <p class="find-title"><b>Find their own address</b> <span class="small muted">A mail to the person gets more replies than one to a shared address.</span></p>
+        <ol class="find-steps">
+          <li><button class="btn btn-secondary btn-small" type="button" data-ai-prompt data-company="{{ company.name }}" data-site="{{ company.website|web_link or '' }}">Copy a request for AI</button>
+            <span class="small">Paste it into any AI assistant: it looks for an address published on a web page.</span></li>
+          <li><a class="btn btn-secondary btn-small" href="https://rocketreach.co/" target="_blank" rel="noopener noreferrer">Open RocketReach</a>
+            <span class="small">Or search their name and {{ company.name }} there. It may ask you to create a free account.</span></li>
+          <li><span class="small"><b>Check before you use it.</b> Open the page the address comes from. If there is none, treat it as a guess. Then paste it in the field above.</span></li>
+        </ol>
+        <p class="small muted" data-ai-status aria-live="polite"></p>
       </div>
       {% if people %}{{ team_card() }}{% endif %}
     </div>

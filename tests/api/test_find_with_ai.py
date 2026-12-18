@@ -1,4 +1,4 @@
-""""Find it with AI" (D114): the company page copies a request for the
+""""Find their own address" (D114): the company page copies a request for the
 student's own AI assistant to find a person's published address. Kaltstart
 itself calls no AI, opens no AI site and guesses no address."""
 
@@ -14,13 +14,25 @@ def button(page):
     return re.search(r'<button [^>]*data-ai-prompt[^>]*>.*?</button>', page, re.S).group(0)
 
 
-def test_the_button_copies_a_request_for_any_ai(client):
+def guide(page):
+    return page.split('<div class="find-address"', 1)[1].split("</ol>", 1)[0]
+
+
+def test_the_page_explains_three_ways_to_find_the_address(client):
     ready(client)
     page = client.get("/companies/c1").text
+    steps = guide(page)
+    assert "Find their own address" in steps
+    assert "A mail to the person gets more replies than one to a shared address." in steps
+    assert steps.count("<li") == 3
     found = button(page)
-    assert 'type="button"' in found and "Find it with AI" in found
+    assert 'type="button"' in found and "Copy a request for AI" in found
     assert f'data-company="{C1.name}"' in found
-    assert "Copies a text to paste into your AI assistant. Check the page it links to before using the address." in page
+    assert "Paste it into any AI assistant" in steps
+    assert 'href="https://rocketreach.co/"' in steps and 'rel="noopener noreferrer"' in steps
+    assert f"Or search their name and {C1.name}" in steps
+    assert "Check before you use it." in steps and "Then paste it in the field above." in steps
+    assert "If there is none, treat it as a guess." in steps and "verified" not in steps
     assert "chatgpt" not in page.lower()
 
 
@@ -54,4 +66,13 @@ def test_a_typed_name_counts_even_if_its_option_is_not_ticked():
 
 def test_privacy_says_the_request_goes_to_the_students_own_assistant(client):
     page = client.get("/privacy").text
-    assert "If you use \"Find it with AI\", the request with the person's name goes to the AI assistant you paste it in" in page.replace("&#34;", '"').replace("&quot;", '"')
+    assert "If you look for an address with an AI assistant or RocketReach, the person's name goes to that service: Kaltstart sends it nowhere." in page
+
+
+def test_the_status_line_stays_in_the_page_for_screen_readers():
+    css = (Path(__file__).parents[2] / "src/kaltstart/api/static/app.css").read_text()
+    assert "[data-ai-status]:empty" not in css
+
+
+def test_without_a_clipboard_the_request_is_shown():
+    assert "if (!navigator.clipboard)" in SCRIPT

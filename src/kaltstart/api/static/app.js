@@ -41,7 +41,7 @@
       return;
     }
 
-    // "Find it with AI" (D114): copy a request for the student's own AI
+    // "Copy a request for AI" (D114): copy a request for the student's own AI
     // assistant to find the chosen person's published address.
     var ask = event.target.closest("[data-ai-prompt]");
     if (ask) {
@@ -59,9 +59,11 @@
         (host ? " (" + host + ")" : "") + ". Only give an address that is published on a web page, " +
         "and give the link to that page. If you find none, say so. " +
         "Do not guess it from a pattern such as firstname.lastname@" + (host || "company.com") + ".";
-      if (navigator.clipboard) {
+      if (!navigator.clipboard) {
+        if (status) status.textContent = "Copy this request into your AI assistant: " + request;
+      } else {
         navigator.clipboard.writeText(request).then(function () {
-          if (status) status.textContent = "Copied: paste it into your AI assistant. Check the page it links to before using the address.";
+          if (status) status.textContent = "Copied. Paste it into your AI assistant, then check the page it links to.";
         }, function () {
           if (status) status.textContent = "Copying did not work. Copy this request into your AI assistant: " + request;
         });
