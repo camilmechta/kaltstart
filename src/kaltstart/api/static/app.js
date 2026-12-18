@@ -61,7 +61,7 @@
         "Do not guess it from a pattern such as firstname.lastname@" + (host || "company.com") + ".";
       if (navigator.clipboard) {
         navigator.clipboard.writeText(request).then(function () {
-          if (status) status.textContent = "Copied. Paste it in your AI assistant, then open the link it gives and check the address is really on that page before you paste it here.";
+          if (status) status.textContent = "Copied: paste it into your AI assistant. Check the page it links to before using the address.";
         }, function () {
           if (status) status.textContent = "Copying did not work. Copy this request into your AI assistant: " + request;
         });

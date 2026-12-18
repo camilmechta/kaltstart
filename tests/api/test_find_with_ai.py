@@ -20,8 +20,7 @@ def test_the_button_copies_a_request_for_any_ai(client):
     found = button(page)
     assert 'type="button"' in found and "Find it with AI" in found
     assert f'data-company="{C1.name}"' in found
-    assert "paste it in your AI assistant" in page
-    assert "Open the link it gives and check the address is really on that page" in page
+    assert "Copies a text to paste into your AI assistant. Check the page it links to before using the address." in page
     assert "chatgpt" not in page.lower()
 
 
