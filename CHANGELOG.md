@@ -34,6 +34,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- "Find it with AI" (D114): the company page copies a request for the
+  student's own AI assistant to find the chosen person's published
+  address; the student checks the source before pasting it.
 - "Updated today, 04:12" (D111): the company list says when the funding
   rounds were last brought up to date, in Swiss time.
 - Beta additions (D109): a "Send feedback" link on every page, and an

@@ -37,7 +37,7 @@
     <div class="choices">
       {% if suggested and not profile_missing %}
       <label class="option-card suggested-card">
-        <input type="radio" name="choice" value="suggested" {% if form.get('choice') == 'suggested' %}checked{% endif %}>
+        <input type="radio" name="choice" value="suggested" data-name="{{ suggested.name }}" data-title="{{ suggested.title }}" {% if form.get('choice') == 'suggested' %}checked{% endif %}>
         <span class="option-title">{{ suggested.name }}, {{ suggested.title }}{% if suggested.title|title_hint %} ({{ suggested.title|title_hint }}){% endif %}</span> <span class="tag">Suggested</span>
         <p class="option-detail"><b>Why {{ suggested.name.split()[0] }}?</b> {{ why }}</p>
         {% if goes_to %}<p class="option-detail"><b>{{ goes_to }}</b></p>{% endif %}
@@ -52,7 +52,7 @@
         <span class="option-title">Someone else from their website</span>
         <p class="option-detail">Goes to their own address if the website publishes it, otherwise to the company's careers or general address, with a PS asking that it reach them.</p>
         <select name="person" aria-label="Someone else from their website">
-          {% for p in people %}{% if not (suggested and not profile_missing and p.name == suggested.name) %}<option value="{{ loop.index0 }}" {% if form.get('person') == loop.index0|string %}selected{% endif %}>{{ p.name }}, {{ p.title }}{% if p.title|title_hint %} ({{ p.title|title_hint }}){% endif %}</option>{% endif %}{% endfor %}
+          {% for p in people %}{% if not (suggested and not profile_missing and p.name == suggested.name) %}<option value="{{ loop.index0 }}" data-name="{{ p.name }}" data-title="{{ p.title }}" {% if form.get('person') == loop.index0|string %}selected{% endif %}>{{ p.name }}, {{ p.title }}{% if p.title|title_hint %} ({{ p.title|title_hint }}){% endif %}</option>{% endif %}{% endfor %}
         </select>
       </label>
       {% endif %}
@@ -67,6 +67,10 @@
         <p class="option-detail">Optional, for the person you chose above. Kaltstart never guesses an address: if you found theirs yourself, your mail goes there and greets them by name. It is kept with this mail only.</p>
         <input type="text" inputmode="email" autocomplete="off" name="their_address" value="{{ form.get('their_address', '') }}" maxlength="254" placeholder="name@company.com" aria-label="Their address, if you know it">
       </label>
+      <div class="ai-find">
+        <button class="btn btn-secondary btn-small" type="button" data-ai-prompt data-company="{{ company.name }}" data-site="{{ company.website|web_link or '' }}">Find it with AI</button>
+        <p class="small muted" data-ai-status>Choose a person above, then click: a request is copied, paste it in your AI assistant. Open the link it gives and check the address is really on that page before you paste it here. Kaltstart never guesses an address.</p>
+      </div>
       {% if people %}{{ team_card() }}{% endif %}
     </div>
   </section>

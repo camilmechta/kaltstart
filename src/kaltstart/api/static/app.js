@@ -41,6 +41,34 @@
       return;
     }
 
+    // "Find it with AI" (D114): copy a request for the student's own AI
+    // assistant to find the chosen person's published address.
+    var ask = event.target.closest("[data-ai-prompt]");
+    if (ask) {
+      var person = chosenPerson(ask.closest("form"));
+      var status = document.querySelector("[data-ai-status]");
+      if (!person) {
+        if (status) status.textContent = "Choose a person above first: their name goes into the request.";
+        return;
+      }
+      var site = ask.getAttribute("data-site") || "";
+      var host = "";
+      try { host = site ? new URL(site).hostname.replace(/^www\./, "") : ""; } catch (e) { host = ""; }
+      var request = "Find the work e-mail address of " + person.name +
+        (person.title ? ", " + person.title : "") + " at " + ask.getAttribute("data-company") +
+        (host ? " (" + host + ")" : "") + ". Only give an address that is published on a web page, " +
+        "and give the link to that page. If you find none, say so. " +
+        "Do not guess it from a pattern such as firstname.lastname@" + (host || "company.com") + ".";
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(request).then(function () {
+          if (status) status.textContent = "Copied. Paste it in your AI assistant, then open the link it gives and check the address is really on that page before you paste it here.";
+        }, function () {
+          if (status) status.textContent = "Copying did not work. Copy this request into your AI assistant: " + request;
+        });
+      }
+      return;
+    }
+
     // Copy buttons: data-copy="<id of the element holding the text>".
     var button = event.target.closest("[data-copy]");
     if (!button) return;
@@ -61,6 +89,29 @@
       }
     });
   });
+
+  // The person chosen in step 1 of a company page: name and title, or null.
+  function chosenPerson(form) {
+    if (!form) return null;
+    var choice = form.querySelector('input[name="choice"]:checked');
+    // A name typed in "A person you found yourself" counts even if its option
+    // was not ticked (typing there does not tick it).
+    var typedField = form.querySelector('input[name="typed_name"]');
+    var typedName = typedField ? typedField.value.trim() : "";
+    if (typedName && (!choice || choice.value === "typed" || choice.value === "team")) {
+      return { name: typedName, title: "" };
+    }
+    if (!choice) return null;
+    if (choice.value === "suggested") {
+      return { name: choice.getAttribute("data-name"), title: choice.getAttribute("data-title") };
+    }
+    if (choice.value === "other_on_list") {
+      var list = form.querySelector('select[name="person"]');
+      var option = list && list.options[list.selectedIndex];
+      return option ? { name: option.getAttribute("data-name"), title: option.getAttribute("data-title") } : null;
+    }
+    return null;
+  }
 
   // Password reset: Supabase's link opens the site with the recovery session
   // in the URL fragment, which never reaches the server. Bring it to the reset
