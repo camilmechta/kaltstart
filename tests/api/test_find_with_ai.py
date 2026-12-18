@@ -18,21 +18,22 @@ def guide(page):
     return page.split('<div class="find-address"', 1)[1].split("</ol>", 1)[0]
 
 
-def test_the_page_explains_three_ways_to_find_the_address(client):
+def test_the_page_explains_two_ways_to_find_the_address(client):
     ready(client)
     page = client.get("/companies/c1").text
     steps = guide(page)
     assert "Find their own address" in steps
     assert "A mail to the person gets more replies than one to a shared address." in steps
-    assert steps.count("<li") == 3
+    assert steps.count("<li") == 2
     found = button(page)
     assert 'type="button"' in found and "Copy a request for AI" in found
     assert f'data-company="{C1.name}"' in found
     assert "Paste it into any AI assistant" in steps
-    assert 'href="https://rocketreach.co/"' in steps and 'rel="noopener noreferrer"' in steps
-    assert f"Or search their name and {C1.name}" in steps
-    assert "Check before you use it." in steps and "Then paste it in the field above." in steps
-    assert "If there is none, treat it as a guess." in steps and "verified" not in steps
+    query = C1.name.replace(" ", "+") + "+email+format"
+    assert f'href="https://www.google.com/search?q={query}"' in steps
+    assert 'rel="noopener noreferrer"' in steps and "Search their e-mail format" in steps
+    assert "RocketReach" in steps and "firstname.lastname@" in steps
+    assert "Check before you use it." not in steps
     assert "chatgpt" not in page.lower()
 
 
@@ -66,7 +67,7 @@ def test_a_typed_name_counts_even_if_its_option_is_not_ticked():
 
 def test_privacy_says_the_request_goes_to_the_students_own_assistant(client):
     page = client.get("/privacy").text
-    assert "If you look for an address with an AI assistant or RocketReach, the person's name goes to that service: Kaltstart sends it nowhere." in page
+    assert "If you look for an address with an AI assistant, the person's name goes to that assistant: Kaltstart sends it nowhere." in page
 
 
 def test_the_status_line_stays_in_the_page_for_screen_readers():

@@ -72,9 +72,8 @@
         <ol class="find-steps">
           <li><button class="btn btn-secondary btn-small" type="button" data-ai-prompt data-company="{{ company.name }}" data-site="{{ company.website|web_link or '' }}">Copy a request for AI</button>
             <span class="small">Paste it into any AI assistant: it looks for an address published on a web page.</span></li>
-          <li><a class="btn btn-secondary btn-small" href="https://rocketreach.co/" target="_blank" rel="noopener noreferrer">Open RocketReach</a>
-            <span class="small">Or search their name and {{ company.name }} there. It may ask you to create a free account.</span></li>
-          <li><span class="small"><b>Check before you use it.</b> Open the page the address comes from. If there is none, treat it as a guess. Then paste it in the field above.</span></li>
+          <li><a class="btn btn-secondary btn-small" href="https://www.google.com/search?q={{ (company.name ~ ' email format')|urlencode|replace('%20', '+') }}" target="_blank" rel="noopener noreferrer">Search their e-mail format</a>
+            <span class="small">Or find how {{ company.name }} builds its addresses, often shown on RocketReach (for example firstname.lastname@), and put the person's name in it.</span></li>
         </ol>
         <p class="small muted" data-ai-status aria-live="polite"></p>
       </div>

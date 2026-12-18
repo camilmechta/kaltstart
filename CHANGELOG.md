@@ -34,9 +34,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
-- "Find their own address" (D114): under the address field, three steps:
-  copy a request for any AI assistant, or search RocketReach, then check
-  the source before pasting the address.
+- "Find their own address" (D114): under the address field, copy a request
+  for any AI assistant, or search the company's e-mail format on Google.
 - "Updated today, 04:12" (D111): the company list says when the funding
   rounds were last brought up to date, in Swiss time.
 - Beta additions (D109): a "Send feedback" link on every page, and an
